@@ -220,10 +220,10 @@ working-status rendering. Pi controls the fallback status placement.
 ## Development
 
 The locked baseline holds Pi 1.4.0, within the `^1.4.0` dev range.
-Development-only npm overrides patch the host's pinned Undici and minimatch
-dependencies without changing the host API under test. Consumers supply Pi's
-runtime modules. npm does not apply this package's overrides when it is
-installed as a dependency.
+Development-only npm overrides patch the host's pinned `undici`,
+`cross-spawn`, and `minimatch` dependencies without changing the host API
+under test. Consumers supply Pi's runtime modules. npm does not apply this
+package's overrides when it is installed as a dependency.
 
 ```bash
 npm install
