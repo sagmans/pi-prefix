@@ -21,6 +21,11 @@
   package-manager cache: the job holds the publish credential, so it must
   never restore state another run could have written.
 
+- Development only: an npm override pins the Pi host's exact-pinned `semver`
+  to 7.8.6 (GHSA-rfgr-cjwv-66j6) across the locked Pi baseline and the Pi
+  0.84.4, 1.1.0, and 1.2.0 compatibility lockfiles. The pinned Pi versions are
+  unchanged. The published package does not depend on `semver` and is
+  unchanged.
 - Development only: npm overrides pin the Pi host's exact-pinned
   `cross-spawn` to 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh,
   GHSA-w3gc-668g-rf8f) and `minimatch` to 11.0.12 (GHSA-g3hv-75wg-m249,
