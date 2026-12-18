@@ -40,11 +40,11 @@
   its Undici dependency to 8.12.2, which fixes GHSA-xjj6-f33q-929c,
   GHSA-4qv8-2p9j-2685, and GHSA-f72v-6w45-q472. The published package does not
   depend on Undici and is unchanged.
-- CI only: the compatibility and publish workflows now run on Node.js `24.22.1`
-  instead of the floating `24` line, which could resolve to a runtime without
-  the 2026-10-21 security fixes for CVE-2026-111497 (Brotli decoder
-  out-of-bounds write) and CVE-2026-105483 and CVE-2026-106069 (TLS hostname
-  check bypass). The `engines` range and the published package are unchanged.
+- CI only: the publish workflow now runs on Node.js `24.24.0` instead of the
+  floating `24` line, carrying the 2026-10-21 and 2026-12-09 security fixes
+  (including CVE-2026-111497, CVE-2026-105483, CVE-2026-106069, and the December
+  2026 HTTP/2, TLS, and crypto patches). The `engines` range and the published
+  package are unchanged.
 
 - Dependency updates are maintained by hand on `main`; the automated update PR
   configuration is retired. Security alerts stay enabled for manual triage.

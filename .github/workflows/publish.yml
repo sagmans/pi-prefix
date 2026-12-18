@@ -29,7 +29,7 @@ jobs:
           # bundles it, Node 22 does not. WHY exact: a floating line resolves
           # from the runner toolcache and can lag a security release; move it
           # on each Node 24 security fix.
-          node-version: "24.22.1"
+          node-version: "24.24.0"
           registry-url: "https://registry.npmjs.org"
           # The job holds the publish credential, so it never restores a cache
           # another run could have written, even if packageManager is added later.
