@@ -119,7 +119,9 @@ In tmux, send the prefix as `C-\` and Escape as `Escape`.
 
 ## Matrix
 
-Last run: 2026-10-13. Rows run on published 0.1.5 say `v=0.1.5`; rows run on the pre-release build of the 0.1.6 fixes (`8d39dbe`) say so. Row I6 checks the published 0.1.6.
+Last run: 2026-10-13. Rows run on published 0.1.5 say `v=0.1.5`; rows run on
+the pre-release build of the 0.1.6 fixes (`8d39dbe`) say so. Row I6 checks the
+published 0.1.6.
 
 ### Install and load
 
@@ -138,11 +140,11 @@ Last run: 2026-10-13. Rows run on published 0.1.5 say `v=0.1.5`; rows run on the
 | --- | --- | --- | --- | --- |
 | C1 | No config | remove both config files, start, `/pi-prefix` | `pi-prefix: inactive`; prefix key does nothing | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`30a-C1-no-config`, `30b-C1-prefix-noop`) |
 | C2 | Global only | global config, no overlay, `/pi-prefix` | `active`; all 5 bindings; project path without `(loaded)` | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`04-status`) |
-| C3 | Project overlay after `/reload` | add overlay, `/reload`, `/pi-prefix` | project path `(loaded)`; `o` gone; `w` added | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`13-reload-overlay-status`) |. Superseded in 0.2.0: see P rows
+| C3 | Project overlay after `/reload` | add overlay, `/reload`, `/pi-prefix` | project path `(loaded)`; `o` gone; `w` added | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`13-reload-overlay-status`). Superseded in 0.2.0: see P rows |
 | C4 | Overlay binding dispatch | prefix, `w` | probe log `args="overlay"` | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`14-overlay-dispatch`, `probe.log`) |
-| C5 | `null` removal | prefix, `o` with overlay | no event; `o` goes to the editor as text | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`14-overlay-dispatch`) |. Superseded in 0.2.0: see P rows
+| C5 | `null` removal | prefix, `o` with overlay | no event; `o` goes to the editor as text | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`14-overlay-dispatch`). Superseded in 0.2.0: see P rows |
 | C6 | Untrusted project | decline trust (`pi --no-approve`), `/pi-prefix` | `project trusted: no`; overlay not loaded | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`45c-C6-no-approve`) |
-| C7 | Overlay overrides scalars | overlay sets `prefix` or `timeoutMs` | overlay value shown in `/pi-prefix` | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`40a-C7-overlay-scalars`, `40c-C7-overlay-f8` to `40e-C7-still-armed-2.5s`) |. Superseded in 0.2.0: see P rows
+| C7 | Overlay overrides scalars | overlay sets `prefix` or `timeoutMs` | overlay value shown in `/pi-prefix` | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`40a-C7-overlay-scalars`, `40c-C7-overlay-f8` to `40e-C7-still-armed-2.5s`). Superseded in 0.2.0: see P rows |
 | C8 | Invalid JSON | broken global file, start | error notice with path and `invalid JSON`; inactive | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`31-C8-invalid-json`) |
 | C9 | Invalid prefix key | `"prefix": "notakey"` | error `is not a valid key id`; inactive | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`32-C9-invalid-prefix`) |
 | C10 | Invalid `timeoutMs` | `"timeoutMs": 0` | error `timeoutMs must be a positive integer`; inactive | pass, v=0.1.5, Pi 1.1.0, 2026-10-13 (`33-C10-timeout-zero`) |
@@ -248,4 +250,6 @@ ran on build `2d22e7d` on Pi 1.2.0 (evidence in `asg732/evidence-r3/`).
 | superseded in 0.2.0 | C3, C5, C7 (results kept for 0.1.x) |
 | aggregate (V1) | 1 |
 
-Findings from this run: the inactive status gave no reason for an invalid config (fixed in 0.1.6, row C13), and insert-only bindings replace the draft (now stated in the README).
+Findings from this run: the inactive status gave no reason for an invalid config
+(fixed in 0.1.6, row C13), and insert-only bindings replace the draft (now
+stated in the README).
