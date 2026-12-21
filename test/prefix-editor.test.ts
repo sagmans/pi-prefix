@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mock, test } from "node:test";
 import type { KeyId } from "@earendil-works/pi-tui";
 import { KeybindingsManager } from "@earendil-works/pi-tui";
-import type { EffectivePrefixConfig, PrefixTarget } from "../src/config.ts";
+import type { EffectivePrefixConfig, PrefixTarget } from "../src/config-schema.ts";
 import { PrefixEditor } from "../src/prefix-editor.ts";
 
 const SUBMIT_KEY_INPUT = "\r";

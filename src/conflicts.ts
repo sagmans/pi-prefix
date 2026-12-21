@@ -1,5 +1,5 @@
 import type { KeybindingsManager, KeyId } from "@earendil-works/pi-tui";
-import { normalizeKeyId } from "./config.ts";
+import { normalizeKeyId } from "./config-schema.ts";
 
 export type PrefixConflict = {
   key: KeyId;

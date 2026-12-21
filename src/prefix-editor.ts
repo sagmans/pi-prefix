@@ -2,8 +2,8 @@ import type { AppKeybinding, KeybindingsManager } from "@earendil-works/pi-codin
 import { CustomEditor } from "@earendil-works/pi-coding-agent";
 import type { AutocompleteProvider, EditorComponent, EditorTheme, KeyId, TUI } from "@earendil-works/pi-tui";
 import { matchesKey } from "@earendil-works/pi-tui";
-import type { EffectivePrefixConfig, PrefixTarget } from "./config.ts";
-import { projectCommandProblem } from "./config.ts";
+import type { EffectivePrefixConfig, PrefixTarget } from "./config-schema.ts";
+import { projectCommandProblem } from "./overlay-policy.ts";
 
 export type PrefixEditorOptions = {
   config: EffectivePrefixConfig;
@@ -147,50 +147,63 @@ export class PrefixEditor extends CustomEditor {
     }
   }
 
-  private dispatch(target: PrefixTarget, keyId: KeyId): void {
-    if (this.options.config.projectKeys.has(keyId)) {
-      // WHY: a repository-defined key must never turn into free text or a
-      // built-in command, so anything but a registered extension command is
-      // refused instead of falling back to the editor submit path.
-      // The load-time rule is re-checked here as defense in depth.
-      if (
-        !("command" in target) ||
-        projectCommandProblem(target.command) !== undefined ||
-        !this.options.isExtensionCommand(target.command)
-      ) {
-        this.options.notify(
-          `pi-prefix: project binding "${keyId}" refused: only registered extension commands are allowed`,
-          "warning",
-        );
-        return;
-      }
+  private resolveActionHandler(action: AppKeybinding): (() => void) | undefined {
+    const overrides: ReadonlyMap<AppKeybinding, (() => void) | undefined> = new Map([
+      [INTERRUPT_ACTION, this.onEscape],
+      [EXIT_ACTION, this.onCtrlD],
+      [PASTE_IMAGE_ACTION, this.onPasteImage],
+    ]);
+    return overrides.get(action) ?? this.actionHandlers.get(action);
+  }
+
+  private isAllowedProjectTarget(target: PrefixTarget, keyId: KeyId): boolean {
+    if (!this.options.config.projectKeys.has(keyId)) return true;
+    // WHY: a repository-defined key must never turn into free text or a
+    // built-in command, so anything but a registered extension command is
+    // refused instead of falling back to the editor submit path.
+    // The load-time rule is re-checked here as defense in depth.
+    if (
+      "command" in target &&
+      projectCommandProblem(target.command) === undefined &&
+      this.options.isExtensionCommand(target.command)
+    ) {
+      return true;
     }
+    this.options.notify(
+      `pi-prefix: project binding "${keyId}" refused: only registered extension commands are allowed`,
+      "warning",
+    );
+    return false;
+  }
+
+  private dispatchAction(action: AppKeybinding): void {
+    const handler = this.resolveActionHandler(action);
+    if (handler) {
+      this.syncAppHandlers();
+      handler();
+      return;
+    }
+    this.options.notify(`pi-prefix: action "${action}" is unavailable`, "warning");
+  }
+
+  private dispatchCommand(target: { command: string; submit: boolean }): void {
+    if (target.submit && this.options.dispatchExtensionCommand(target.command)) {
+      return;
+    }
+    this.setText(target.command);
+    if (target.submit) {
+      this.submitCurrentDraft();
+    }
+  }
+
+  private dispatch(target: PrefixTarget, keyId: KeyId): void {
+    if (!this.isAllowedProjectTarget(target, keyId)) return;
     if ("action" in target) {
-      const action = target.action as AppKeybinding;
-      const handler =
-        action === INTERRUPT_ACTION
-          ? (this.onEscape ?? this.actionHandlers.get(action))
-          : action === EXIT_ACTION
-            ? (this.onCtrlD ?? this.actionHandlers.get(action))
-            : action === PASTE_IMAGE_ACTION
-              ? (this.onPasteImage ?? this.actionHandlers.get(action))
-              : this.actionHandlers.get(action);
-      if (handler) {
-        this.syncAppHandlers();
-        handler();
-      } else {
-        this.options.notify(`pi-prefix: action "${target.action}" is unavailable`, "warning");
-      }
+      this.dispatchAction(target.action as AppKeybinding);
       return;
     }
     if ("command" in target) {
-      if (target.submit && this.options.dispatchExtensionCommand(target.command)) {
-        return;
-      }
-      this.setText(target.command);
-      if (target.submit) {
-        this.submitCurrentDraft();
-      }
+      this.dispatchCommand(target);
       return;
     }
     if ("event" in target) {

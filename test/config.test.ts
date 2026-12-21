@@ -4,7 +4,9 @@ import { mkdirSync, mkdtempSync, readFileSync, realpathSync, symlinkSync, writeF
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { hashOverlay, loadConfig, MAX_OVERLAY_BYTES, normalizeKeyId } from "../src/config.ts";
+import { loadConfig } from "../src/config.ts";
+import { normalizeKeyId } from "../src/config-schema.ts";
+import { hashOverlay, MAX_OVERLAY_BYTES } from "../src/overlay-policy.ts";
 
 type Env = {
   agentDir: string;

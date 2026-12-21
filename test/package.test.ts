@@ -31,8 +31,11 @@ test("packaged files match the exact allowlist", () => {
     "package.json",
     "skills/pi-prefix/SKILL.md",
     "src/config.ts",
+    "src/config-schema.ts",
     "src/conflicts.ts",
+    "src/overlay-policy.ts",
     "src/prefix-editor.ts",
+    "src/project-approval.ts",
   ]);
   const packed: unknown = JSON.parse(
     execFileSync("npm", ["pack", "--dry-run", "--json"], {
