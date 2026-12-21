@@ -10,12 +10,19 @@ on:
   # validating a workflow fix needs a dispatchable entry point.
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   publish:
+    name: Publish package to npm
+    permissions:
+      contents: read
+      id-token: write  # npm OIDC trusted publishing
     runs-on: ubuntu-latest
     steps:
       # actions/checkout v7.0.1

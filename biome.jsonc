@@ -1,7 +1,7 @@
 // Biome is the formatter and linter for this repository. The pre-commit hook
 // checks the staged files; the pre-push hook runs `npm run lint` (biome ci).
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.4/schema.json",
   "files": {
     // The copied hook template stays byte-identical to its source.
     "includes": ["**", "!.githooks/lib"]
@@ -42,6 +42,13 @@
     "formatter": {
       // Markdown keeps its hand-aligned tables and samples; markdownlint
       // owns Markdown style.
+      "enabled": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      // yamllint owns YAML formatting; Biome's single-space comment spacing
+      // conflicts with yamllint's two-space rule.
       "enabled": false
     }
   }
