@@ -2,14 +2,7 @@
 
 ## Unreleased
 
-- CI only: Dependabot may again propose Pi host updates inside the supported
-  line. Its npm ignore rule and comments still assumed the root lockfile holds
-  the Pi 0.84.4 baseline; the dev dependency moved to the `^1.4.0` range in
-  October, and the pre-push compatibility matrix now tests Pi 0.84.4, 1.1.0
-  and 1.2.0 from its own committed lockfiles in `compat/`, so a root update
-  retires no baseline. The rule now blocks only Pi 2.0.0 and later, which
-  the peer range does not support; adopting a new major stays a deliberate
-  decision.
+## 0.2.1 - 2026-12-22
 
 - Development only: the Pi host compatibility matrix (0.84.4, 1.1.0, 1.2.0)
   moved from the GitHub Actions `compatibility` workflow into the local
@@ -20,11 +13,10 @@
   was removed. The publish workflow stays, and it now disables the setup-node
   package-manager cache: the job holds the publish credential, so it must
   never restore state another run could have written.
-
 - Development only: an npm override pins the Pi host's exact-pinned `semver`
-  to 7.8.6 (GHSA-rfgr-cjwv-66j6) across the locked Pi baseline and the Pi
-  0.84.4, 1.1.0, and 1.2.0 compatibility lockfiles. The pinned Pi versions are
-  unchanged. The published package does not depend on `semver` and is
+  to 7.8.6 (GHSA-rfgr-cjwv-66j6) across the locked Pi 1.4.0 baseline and the
+  Pi 0.84.4, 1.1.0, and 1.2.0 compatibility lockfiles. The pinned Pi versions
+  are unchanged. The published package does not depend on `semver` and is
   unchanged.
 - Development only: npm overrides pin the Pi host's exact-pinned
   `cross-spawn` to 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh,
@@ -33,19 +25,19 @@
   advisories GHSA-3924-r96c-gp9w, GHSA-2mvf-44v5-7m6v, and
   GHSA-49wm-jrhm-7jr8), and a lockfile update moves in-range `ws` to 8.23.2
   (GHSA-37g9-w4hg-h9qr, GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr) across the
-  locked Pi baseline and the Pi 0.84.4, 1.1.0, and 1.2.0 compatibility
+  locked Pi 1.4.0 baseline and the Pi 0.84.4, 1.1.0, and 1.2.0 compatibility
   lockfiles. The pinned Pi versions are unchanged. The published package does
   not depend on these packages and is unchanged.
-- Development only: the npm override for the locked Pi 0.84.4 baseline now pins
-  its Undici dependency to 8.12.2, which fixes GHSA-xjj6-f33q-929c,
-  GHSA-4qv8-2p9j-2685, and GHSA-f72v-6w45-q472. The published package does not
-  depend on Undici and is unchanged.
+- Development only: an npm override pins `@earendil-works/pi-coding-agent`'s
+  Undici dependency to 8.12.2 across the locked Pi 1.4.0 baseline and the Pi
+  0.84.4, 1.1.0, and 1.2.0 compatibility lockfiles, fixing
+  GHSA-xjj6-f33q-929c, GHSA-4qv8-2p9j-2685, and GHSA-f72v-6w45-q472. The
+  published package does not depend on Undici and is unchanged.
 - CI only: the publish workflow now runs on Node.js `24.24.0` instead of the
   floating `24` line, carrying the 2026-10-21 and 2026-12-09 security fixes
   (including CVE-2026-111497, CVE-2026-105483, CVE-2026-106069, and the December
   2026 HTTP/2, TLS, and crypto patches). The `engines` range and the published
   package are unchanged.
-
 - Dependency updates are maintained by hand on `main`; the automated update PR
   configuration is retired. Security alerts stay enabled for manual triage.
 
